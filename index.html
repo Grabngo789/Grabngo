@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div id="home" class="page active">
+  <div class="header">
+    <h1>Grab & Go</h1>
+    <p>Smart School Food Ordering System</p>
+  </div>
+
+  <button onclick="show('signup')">Start Ordering</button>
+</div>
+
+<div id="signup" class="page">
+  <div class="header">
+    <h2>Student Details</h2>
+  </div>
+
+  <input id="name" placeholder="Student Name">
+  <div id="e1" class="error"></div>
+
+  <input id="cls" placeholder="Class">
+
+  <input id="parent" placeholder="Parent Mobile Number">
+
+  <input id="email" placeholder="Email">
+
+  <label class="check">
+    <input type="checkbox" id="agree1">
+    I confirm the details are correct
+  </label>
+
+  <label class="check">
+    <input type="checkbox" id="agree2">
+    I agree to pay at school
+  </label>
+
+  <button onclick="goLogin()">Continue</button>
+</div>
+
+<div id="login" class="page">
+  <div class="header">
+    <h2>Login</h2>
+  </div>
+
+  <input id="user" placeholder="Username">
+  <input id="pass" type="password" placeholder="Password">
+
+  <div id="e2" class="error"></div>
+
+  <button onclick="goMenu()">Login</button>
+</div>
+
+<div id="menu" class="page">
+  <div class="header">
+    <h2>Food Menu</h2>
+  </div>
+
+  <div class="menu">
+
+    <!-- BURGER -->
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd">
+
+      <div class="card-body">
+        <label>
+          <input type="checkbox" onchange="toggleItem('burger',this.checked)">
+          Burger
+        </label>
+
+        <p>0.200 OMR</p>
+
+        <div class="qty">
+          <button onclick="add('burger',-1)">-</button>
+          <span id="burger">0</span>
+          <button onclick="add('burger',1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHAWARMA -->
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783">
+
+      <div class="card-body">
+        <label>
+          <input type="checkbox" onchange="toggleItem('shawarma',this.checked)">
+          Shawarma
+        </label>
+
+        <p>0.250 OMR</p>
+
+        <div class="qty">
+          <button onclick="add('shawarma',-1)">-</button>
+          <span id="shawarma">0</span>
+          <button onclick="add('shawarma',1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIZZA -->
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591">
+
+      <div class="card-body">
+        <label>
+          <input type="checkbox" onchange="toggleItem('pizza',this.checked)">
+          Pizza
+        </label>
+
+        <p>0.500 OMR</p>
+
+        <div class="qty">
+          <button onclick="add('pizza',-1)">-</button>
+          <span id="pizza">0</span>
+          <button onclick="add('pizza',1)">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="total">
+    <h3>Total: <span id="total">0.000 OMR</span></h3>
+
+    <button onclick="goPay()">Confirm Order</button>
+  </div>
+</div>
+
+<div id="pay" class="page">
+  <div class="header">
+    <h2>Cash On School</h2>
+  </div>
+
+  <p>Please bring the exact amount during pickup.</p>
+
+  <button onclick="confirmOrder()">Confirm Payment</button>
+</div>
+
+<div id="done" class="page success">
+  <div class="tick">✔</div>
+
+  <h2>Order Confirmed</h2>
+
+  <p id="summary"></p>
+
+  <button onclick="sendWhatsApp()">
+    Send WhatsApp Receipt
+  </button>
+</div>
+
+<div class="nav">
+  <div onclick="nav('home',this)" class="active">
+    🏠<br>Home
+  </div>
+
+  <div onclick="nav('menu',this)">
+    🍔<br>Menu
+  </div>
+
+  <div onclick="nav('pay',this)">
+    💳<br>Pay
+  </div>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
